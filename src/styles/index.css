@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-slate-50 text-slate-900; }
+  :focus-visible { @apply outline-none ring-2 ring-offset-2 ring-navy-500; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-card; }
+  .card-pad { @apply p-4 sm:p-6; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-navy-800 text-white hover:bg-navy-700; }
+  .btn-danger { @apply btn bg-alert-600 text-white hover:bg-alert-700; }
+  .btn-success { @apply btn bg-emerald-700 text-white hover:bg-emerald-800; }
+  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-800 hover:bg-slate-50; }
+  .btn-ghost { @apply btn text-slate-700 hover:bg-slate-100; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .btn-lg { @apply px-6 py-3.5 text-base; }
+
+  .label { @apply mb-1 block text-sm font-medium text-slate-800; }
+  .hint { @apply mt-1 text-xs text-slate-500; }
+  .input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-200 sm:text-sm; }
+  .input-error { @apply border-alert-500 focus:border-alert-500 focus:ring-alert-100; }
+  .field-error { @apply mt-1 text-xs font-medium text-alert-700; }
+
+  .table-wrap { @apply overflow-x-auto; }
+  .table { @apply min-w-full divide-y divide-slate-200 text-sm; }
+  .table th { @apply whitespace-nowrap bg-slate-50 px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-600; }
+  .table td { @apply px-3 py-2.5 align-top text-slate-800; }
+  .table tbody tr { @apply border-b border-slate-100; }
+  .table tbody tr:hover { @apply bg-slate-50; }
+}
+
+.leaflet-container { font: inherit; z-index: 0; }
+.leaflet-container a { color: #213866; }

@@ -1,0 +1,57 @@
+{
+  "name": "raers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Road Accident Emergency Response System (RAERS) - academic prototype for a controlled pilot in Uganda",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm:server\" \"npm:client\"",
+    "client": "vite",
+    "server": "nodemon --watch server --watch shared --ignore server/uploads server/server.js",
+    "build": "vite build",
+    "start": "node server/server.js",
+    "preview": "vite preview",
+    "db:init": "node server/database/init.js",
+    "seed": "node server/database/seed.js",
+    "seed:demo": "node server/database/seed.js --demo",
+    "test": "node --test --test-concurrency=1 \"server/tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.11.5",
+    "nodemailer": "^10.6.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^7.18.5",
+    "recharts": "^2.15.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "nodemon": "^3.1.9",
+    "postcss": "^8.4.49",
+    "supertest": "^7.0.0",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7"
+  }
+}
